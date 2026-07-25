@@ -32,7 +32,7 @@ export function Focus() {
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col items-center justify-between bg-[#0B0D12] px-6 py-10 safe-top safe-bottom">
+    <div className="fixed inset-0 z-40 flex flex-col items-center justify-between bg-[#0B0D12] px-6 py-12 safe-top safe-bottom">
       <button
         type="button"
         onClick={handleCancel}
