@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens — from the design brief */
+  --color-bg: #FAFAFA;
+  --color-card: #FFFFFF;
+  --color-ink: #111827;
+  --color-ink-soft: #6B7280;
+  --color-accent: #2563EB;
+  --color-accent-soft: #EFF4FF;
+  --color-success: #16A34A;
+  --color-success-soft: #EFFAF2;
+  --color-warning: #F59E0B;
+  --color-warning-soft: #FFF8EC;
+  --color-danger: #DC2626;
+  --color-danger-soft: #FDF0F0;
+
+  /* Dark mode tokens (applied via .dark class swap, see below) */
+
+  --font-sans: 'Inter var', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+
+  --radius-card: 20px;
+  --radius-control: 16px;
+
+  --shadow-soft: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px -8px rgba(17, 24, 39, 0.08);
+  --shadow-focus: 0 1px 3px rgba(17, 24, 39, 0.06), 0 16px 40px -12px rgba(17, 24, 39, 0.12);
+}
+
+/* Dark theme — swapped by adding `dark` class to <html> */
+.dark {
+  --color-bg: #0B0D12;
+  --color-card: #15181F;
+  --color-ink: #F3F4F6;
+  --color-ink-soft: #8B92A3;
+  --color-accent: #5B8DEF;
+  --color-accent-soft: #1A2438;
+  --color-success: #34D399;
+  --color-success-soft: #14261E;
+  --color-warning: #FBBF24;
+  --color-warning-soft: #2A2210;
+  --color-danger: #F87171;
+  --color-danger-soft: #2A1717;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-focus: 0 1px 3px rgba(0, 0, 0, 0.3), 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    height: 100%;
+    /* Respect the device's own scaling; never lock zoom via JS */
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  input, textarea {
+    font-family: inherit;
+  }
+
+  /* Visible keyboard focus everywhere — never rely on hover alone */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
