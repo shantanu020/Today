@@ -12,7 +12,7 @@ export function Stats() {
   const { stats, loading } = useStats()
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-28 pt-8 safe-top">
+    <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-28 pt-10 safe-top safe-bottom">
       <header>
         <h1 className="text-[26px] font-semibold leading-tight text-ink">Stats</h1>
         <p className="mt-0.5 text-[14px] text-ink-soft">A quiet look back, nothing more.</p>
